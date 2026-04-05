@@ -1,0 +1,1544 @@
+﻿<?xml version="1.0"?>
+<doc>
+<assembly>
+<name>
+LeaseM4BS.TestWinForms
+</name>
+</assembly>
+<members>
+<member name="M:My.MyApplication.MyApplication_Startup(System.Object,Microsoft.VisualBasic.ApplicationServices.StartupEventArgs)">
+ <summary>
+ アプリ起動時にログインフォームを表示する（Access版 p_StartUp_gMain 相当）。
+ 1. バージョン情報をログ出力
+ 2. ログインフォーム表示
+ 3. 認証成功(DialogResult.OK)ならセッション情報をセットしメインメニューへ進む
+ 4. それ以外はアプリを終了する
+ </summary>
+</member>
+<member name="M:My.MyApplication.MyApplication_Shutdown(System.Object,System.EventArgs)">
+ <summary>
+ アプリ終了時にログアウトログを記録する（Access版 gLOGOFF 相当）
+ </summary>
+</member>
+<member name="T:My.Resources.Resources">
+<summary>
+  ローカライズされた文字列などを検索するための、厳密に型指定されたリソース クラスです。
+</summary>
+</member>
+<member name="P:My.Resources.Resources.ResourceManager">
+<summary>
+  このクラスで使用されているキャッシュされた ResourceManager インスタンスを返します。
+</summary>
+</member>
+<member name="P:My.Resources.Resources.Culture">
+<summary>
+  すべてについて、現在のスレッドの CurrentUICulture プロパティをオーバーライドします
+  現在のスレッドの CurrentUICulture プロパティをオーバーライドします。
+</summary>
+</member>
+<member name="T:UsageExamples">
+ <summary>
+ DbConnectionManager の使用例を示すクラス
+ DAO コードから Npgsql への移行パターンを実装しています
+ </summary>
+</member>
+<member name="M:UsageExamples.Example1_BasicSelect">
+ <summary>
+ 例1: 基本的なデータ取得（SELECT）
+ DAO.Recordset の代替
+ </summary>
+</member>
+<member name="M:UsageExamples.Example2_ParameterizedQuery(System.Int32)">
+ <summary>
+ 例2: パラメータ付きクエリ
+ SQL インジェクション対策
+ </summary>
+</member>
+<member name="M:UsageExamples.Example3_InsertData(System.String,System.String)">
+ <summary>
+ 例3: データの挿入（INSERT）
+ DAO.Recordset.AddNew の代替
+ </summary>
+</member>
+<member name="M:UsageExamples.Example4_UpdateData(System.Int32,System.String)">
+ <summary>
+ 例4: データの更新（UPDATE）
+ DAO.Recordset.Edit / Update の代替
+ </summary>
+</member>
+<member name="M:UsageExamples.Example5_DeleteData(System.Int32)">
+ <summary>
+ 例5: データの削除（DELETE）
+ DAO.Recordset.Delete の代替
+ </summary>
+</member>
+<member name="M:UsageExamples.Example6_Transaction(System.String,System.String)">
+ <summary>
+ 例6: トランザクション処理
+ DAO.Workspace.BeginTrans / CommitTrans / Rollback の代替
+ </summary>
+</member>
+<member name="M:UsageExamples.Example7_LoadDataTable">
+ <summary>
+ 例7: DataTable への読み込み
+ DataGridView へのバインディング用
+ </summary>
+</member>
+<member name="M:UsageExamples.Example8_BindToDataGridView(System.Windows.Forms.DataGridView)">
+ <summary>
+ 例8: DataGridView へのバインディング
+ </summary>
+</member>
+<member name="M:UsageExamples.Example9_GetRecordCount">
+ <summary>
+ 例9: レコード数の取得
+ DAO.Recordset.RecordCount の代替
+ </summary>
+</member>
+<member name="M:UsageExamples.Example10_GetRecordCountWithCondition(System.String)">
+ <summary>
+ 例10: 条件付きレコード数の取得
+ </summary>
+</member>
+<member name="M:UsageExamples.Example11_RecordExists(System.Int32)">
+ <summary>
+ 例11: レコードの存在チェック
+ DAO.Recordset.EOF の代替
+ </summary>
+</member>
+<member name="M:UsageExamples.Example12_JoinQuery">
+ <summary>
+ 例12: 複数テーブルの JOIN クエリ
+ </summary>
+</member>
+<member name="M:UsageExamples.Example13_CallStoredProcedure(System.Int32)">
+ <summary>
+ 例13: ストアドプロシージャの呼び出し
+ </summary>
+</member>
+<member name="M:UsageExamples.Example14_BatchInsert(System.Collections.Generic.List{System.String})">
+ <summary>
+ 例14: バッチ挿入（複数レコードの一括挿入）
+ </summary>
+</member>
+<member name="M:UsageExamples.Example15_TestConnection">
+ <summary>
+ 例15: 接続テスト
+ </summary>
+</member>
+<member name="M:FileHelper.GetExcelFormatFromType(System.Type,System.String)">
+ <summary>
+ DGV列の型・書式からExcel NumberFormatLocal文字列を返します（Access版 FormatXLS に対応）
+ </summary>
+</member>
+<member name="M:FileHelper.GetColumnByteWidth(System.Windows.Forms.DataGridViewColumn,System.Collections.Generic.Dictionary{System.String,System.Int32})">
+ <summary>
+ 列のバイト幅を取得します（辞書 → Tag → デフォルトの優先順位）
+ </summary>
+</member>
+<member name="M:FileHelper.PadRightByte(System.String,System.Int32)">
+ <summary>
+ 文字列をバイト数指定でパディング（または切り捨て）します
+ </summary>
+</member>
+<member name="T:FcJournalOutputBase">
+ <summary>
+ fc_系顧客固有仕訳出力フォームの共通基底クラス
+ Access版 fc_系フォームの共通処理を抽象化
+ Form_f_仕訳出力標準_KJ/SM/SH の実装パターンを踏襲
+ </summary>
+</member>
+<member name="P:FcJournalOutputBase.CustomerCode">
+ <summary>顧客コード (KITOKU, TSYSCOM, KYOTO 等)</summary>
+</member>
+<member name="P:FcJournalOutputBase.SwkKbn">
+ <summary>仕訳区分 (支払仕訳, 計上仕訳, 経費仕訳 等)</summary>
+</member>
+<member name="P:FcJournalOutputBase.OutputFileNameBase">
+ <summary>出力ファイル名ベース (拡張子なし)</summary>
+</member>
+<member name="M:FcJournalOutputBase.BuildInsertToWrkSql(System.DateTime)">
+ <summary>
+ 仕訳出力データを tw_fc_swk_wrk に書き込む SQL を構築する。
+ tw_s_chuki_keijo を SELECT して tw_fc_swk_wrk に INSERT するSQL。
+ Access版 m仕訳データ作成 / gSWK_DATA_MAKE 相当。
+ </summary>
+</member>
+<member name="M:FcJournalOutputBase.WriteOutputFile(System.Data.DataTable,System.String)">
+ <summary>
+ tw_fc_swk_wrk のデータをファイルに出力する。
+ 固定長 / CSV / Excel を顧客ごとに選択して実装する。
+ </summary>
+ <param name="dt">tw_fc_swk_wrk の出力対象データ</param>
+ <param name="outputFolder">出力先フォルダパス</param>
+ <returns>出力ファイルパス（失敗時は Nothing）</returns>
+</member>
+<member name="M:FcJournalOutputBase.Execute(System.String)">
+ <summary>
+ 仕訳出力処理メイン。
+ 1. 前提条件チェック（tw_s_keijo_joken の存在確認）
+ 2. ワークテーブルクリア
+ 3. BuildInsertToWrkSql() で tw_fc_swk_wrk に書き込み
+ 4. WriteOutputFile() でファイル出力
+ </summary>
+ <param name="outputFolder">出力先フォルダパス</param>
+ <returns>出力ファイルパス（件数0またはエラー時は Nothing）</returns>
+</member>
+<member name="M:FcJournalOutputBase.ValidateJokenAndGetKikanFrom(System.DateTime@)">
+ <summary>
+ tw_s_keijo_joken の存在確認と kikanFrom の取得。
+ Access版 Form_Open の集計条件チェック相当。
+ </summary>
+</member>
+<member name="M:FcJournalOutputBase.ClearWorkTable">
+ <summary>
+ tw_fc_swk_wrk の当顧客データをクリアする。
+ </summary>
+</member>
+<member name="M:FcJournalOutputBase.ValidateOutputFolder(System.String)">
+ <summary>
+ 出力フォルダのバリデーション（共通）。
+ </summary>
+</member>
+<member name="M:FcJournalOutputBase.ConfirmExecute">
+ <summary>
+ 実行確認ダイアログ（共通）。
+ </summary>
+</member>
+<member name="T:Form_fc_計上仕訳_KITOKU">
+ <summary>
+ KITOKU顧客固有 計上仕訳出力フォーム
+ Access版 fc_計上仕訳_KITOKU 相当
+ FcJournalOutputBase を継承し、tw_kitoku_cmsw2wrk に計上仕訳を出力する。
+ 支払仕訳と異なり出力ファイルは CMSW2WRK の 1 本のみ。
+ </summary>
+</member>
+<member name="M:Form_fc_計上仕訳_KITOKU.BuildInsertToWrkSql(System.DateTime)">
+ <summary>
+ tw_s_chuki_keijo → tw_kitoku_cmsw2wrk への INSERT SQL（計上仕訳版）
+ Access版 m仕訳データ作成（計上仕訳）相当。
+ 3種パターンを rec_kbn で分岐:
+   rec_kbn=1: 開始計上（リース資産/リース債務）
+   rec_kbn=2: 税一括（仮払消費税/リース未払金）
+   rec_kbn=3: 減価償却（減価償却費/減価償却累計額）
+ t_haifu_keijo の科目コードは kjkbn_id=2 の行から取得。
+ </summary>
+</member>
+<member name="M:Form_fc_計上仕訳_KITOKU.BuildApgdhWrk">
+ <summary>CMSW2WRK を集計して APGDHWRK（金額概要）を生成する。</summary>
+</member>
+<member name="M:Form_fc_計上仕訳_KITOKU.BuildApgddWrk">
+ <summary>CMSW2WRK 借方明細行から APGDDWRK（金額詳細）を生成する。</summary>
+</member>
+<member name="M:Form_fc_計上仕訳_KITOKU.BuildApgdsWrk">
+ <summary>CMSW2WRK 貸方行から APGDSWRK（支払ワーク）を生成する。</summary>
+</member>
+<member name="T:Form_fc_支払仕訳_KITOKU">
+ <summary>
+ KITOKU顧客固有 支払仕訳出力フォーム
+ Access版 fc_支払仕訳_KITOKU 相当
+ FcJournalOutputBase を継承し、tw_kitoku_cmsw2wrk / apgdhwrk / apgddwrk / apgdswrk に出力する。
+ </summary>
+</member>
+<member name="M:Form_fc_支払仕訳_KITOKU.cmd_消費税設定_Click(System.Object,System.EventArgs)">
+ <summary>消費税率・税処理コードをSUBフォームで設定する（Access版 SUBフォーム呼び出し相当）</summary>
+</member>
+<member name="M:Form_fc_支払仕訳_KITOKU.BuildInsertToWrkSql(System.DateTime)">
+ <summary>
+ tw_s_chuki_keijo → tw_kitoku_cmsw2wrk への INSERT SQL を返す。
+ Access版 m仕訳データ作成（支払仕訳）相当。
+ kjkbn_id=1(費用), rec_kbn IN(1,3)(定額・付随費用), keijo_f=TRUE が対象。
+ 6種仕訳パターン（売買/賃貸 × 現預金/未払金 × 消費税一括有無）を CASE WHEN で実装。
+ </summary>
+</member>
+<member name="M:Form_fc_支払仕訳_KITOKU.WriteOutputFile(System.Data.DataTable,System.String)">
+ <summary>
+ tw_kitoku_cmsw2wrk をShift-JIS固定長ファイルに出力する。
+ </summary>
+</member>
+<member name="M:Form_fc_支払仕訳_KITOKU.ExecuteKitoku(System.String)">
+ <summary>
+ KITOKU支払仕訳出力のメイン処理。
+ 4つのワークテーブルを生成して4ファイルを出力する。
+ </summary>
+</member>
+<member name="T:Form_fc_支払仕訳_KITOKU_SUB">
+ <summary>
+ KITOKU支払仕訳出力 消費税率サブフォーム
+ Access版 fc_支払仕訳_KITOKU_SUB 相当
+ 消費税率と税処理コードを入力して親フォームに返す。
+ </summary>
+</member>
+<member name="P:Form_fc_支払仕訳_KITOKU_SUB.Zritu">
+ <summary>入力された消費税率</summary>
+</member>
+<member name="P:Form_fc_支払仕訳_KITOKU_SUB.ZeiCd">
+ <summary>入力された税処理コード</summary>
+</member>
+<member name="M:Form_fc_支払仕訳_KITOKU_SUB.Confirm">
+ <summary>値を確定して閉じる</summary>
+</member>
+<member name="M:Form_f_flx_TOUGETSU.ExecuteEngine">
+ <summary>MonthlyJournalEngine で計上計算を実行し、結果を表示する</summary>
+</member>
+<member name="M:Form_f_flx_TOUGETSU.SearchDataLegacy">
+ <summary>従来のSQL一覧表示（条件パラメータなしの場合の互換動作）</summary>
+</member>
+<member name="T:Form_f_KEIJO_JOKEN.JokenCallerType">
+ <summary>呼び出し元の種別。TOUGETSU=当月仕訳(従来動作), KEIJO=計上仕訳一覧</summary>
+</member>
+<member name="P:Form_f_KEIJO_JOKEN.CallerType">
+ <summary>呼び出し元種別（ShowDialog前に設定）</summary>
+</member>
+<member name="P:Form_f_KEIJO_JOKEN.ResultJoken">
+ <summary>実行後の条件（CallerType=KEIJO時に呼び出し元が参照）</summary>
+</member>
+<member name="M:Form_f_KEIJO_JOKEN.GetSelectedHensaiKind">
+ <summary>
+ cmb_SETTEI の選択値を HensaiKind に変換
+ settei_id=19 の行は定額(1)/均等(2)の順で格納されている想定。
+ </summary>
+</member>
+<member name="M:Form_f_flx_KEIJO.ExecuteEngine">
+ <summary>MonthlyJournalEngine で計上計算を実行し、tw_s_chuki_keijo から表示する</summary>
+</member>
+<member name="M:Form_f_flx_KEIJO.SearchDataLegacy">
+ <summary>従来のSQL一覧表示（条件パラメータなしの場合：ワークテーブルに前回計算結果があれば表示）</summary>
+</member>
+<member name="M:Form_f_flx_KEIJO.BuildWorkTableSql(System.String,System.Collections.Generic.List{Npgsql.NpgsqlParameter}@)">
+ <summary>
+ tw_s_chuki_keijo ベースのSQL（マスタJOINで名称取得、Access版 qsel_df_flx_KEIJO 互換）
+ Issue #49 記載の欠落カラムを全て含む。
+ </summary>
+</member>
+<member name="M:FormHelper.NzStr(System.Object)">
+ <summary>DBNull/Nothing を空文字に変換</summary>
+</member>
+<member name="M:FormHelper.NzAmtStr(System.Object)">
+ <summary>DBNull/Nothing を "0" に変換し、3桁区切りフォーマット</summary>
+</member>
+<member name="M:FormHelper.NzDtStr(System.Object)">
+ <summary>DBNull/Nothing を空文字に変換し、yyyy/MM/dd フォーマット</summary>
+</member>
+<member name="M:FormHelper.NzBool(System.Object)">
+ <summary>DBNull/Nothing を False に変換</summary>
+</member>
+<member name="M:FormHelper.NzDbl(System.Object)">
+ <summary>DBNull/Nothing を 0.0 に変換</summary>
+</member>
+<member name="M:FormHelper.ParseDt(System.String)">
+ <summary>文字列を日付に変換。空/無効はDBNull.Valueを返す (DB登録用)</summary>
+</member>
+<member name="M:FormHelper.ParseIntFromText(System.String)">
+ <summary>カンマ区切り文字列をIntegerに変換 (テキストボックス値の読取用)</summary>
+</member>
+<member name="M:FormHelper.ParseDblFromText(System.String)">
+ <summary>カンマ区切り文字列をDoubleに変換 (テキストボックス値の読取用)</summary>
+</member>
+<member name="T:igCUSTM_TYPE">
+ <summary>
+ 顧客タイプ識別子 (Access版 engCUSTM_TYPE Enum に相当)
+ p_Customize.txt 定義準拠。26種類の顧客固有カスタマイズを識別する。
+ </summary>
+</member>
+<member name="M:LoginSession.LoadPermissions(System.Int32)">
+ <summary>
+ ログイン成功時に sec_kngn から権限情報を取得してセットする
+ </summary>
+</member>
+<member name="M:LoginSession.LoadKknriPermissions(System.Int32,LeaseM4BS.DataAccess.CrudHelper)">
+ <summary>
+ sec_kngn_kknri テーブルから契約管理単位別権限を読み込む
+ Access版 pc_StartUp.txt 行861-876 相当
+ </summary>
+</member>
+<member name="M:LoginSession.LoadBknriPermissions(System.Int32,LeaseM4BS.DataAccess.CrudHelper)">
+ <summary>
+ sec_kngn_bknri テーブルから部門管理単位別権限を読み込む
+ Access版 pc_StartUp.txt 行879-894 相当
+ </summary>
+</member>
+<member name="M:LoginSession.LoadPasswordPolicy(System.Int32)">
+ <summary>
+ sec_user テーブルからパスワードポリシー情報を読み込む
+ Access版 gSetPublic_KNGN 行803-840 相当
+ </summary>
+</member>
+<member name="M:LoginSession.Clear">
+ <summary>
+ ログアウト時にセッション情報をクリアする
+ </summary>
+</member>
+<member name="M:LoginSession.InitUserSet">
+ <summary>
+ ユーザーセット初期化 (Gap 5: Access版 gInitUserSet に相当)
+ sec_kngn と sec_user のマスタをメモリにロードし、フラグをセットする
+ </summary>
+</member>
+<member name="M:LoginSession.LoadTouseiOptions">
+ <summary>
+ 月次オプション読込 (Gap 6: Access版 GetTousei_OPT に相当)
+ T_OPT テーブルからログ出力フラグ等を読み込む
+ </summary>
+</member>
+<member name="M:LoginSession.WriteAuditLog(System.String,System.String,System.String,System.String,System.String,System.String)">
+ <summary>
+ 操作ログをDBに記録する（Access版 olSLOG.OutputSLOG 完全準拠）
+ fgNT_SECF(IsSessionActive) および fgNT_SLOGOUT(EnableSystemLog) チェック付き
+ </summary>
+ <param name="opKbn">操作種別コード（3桁ゼロパディング: OP_KBN_* 定数）</param>
+ <param name="detail">操作詳細（op_detail1 に記録、最大255バイト）</param>
+ <param name="opNm">操作名（op_nm に記録）。省略時は空文字</param>
+ <param name="opS">操作内容（op_s に記録: "新規","更新","削除" 等）。省略時は空文字</param>
+ <param name="detail2">操作詳細2（op_detail2 に記録、長文対応）。省略時は空文字</param>
+ <param name="updSbt">更新小計（upd_sbt に記録）。省略時は空文字</param>
+ <returns>採番された slog_no。失敗時は -1</returns>
+</member>
+<member name="M:LoginSession.WriteAuditLogAs(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+ <summary>
+ 操作ログをDBに記録する（ユーザーコード明示指定版）
+ ログイン前など LoginSession にユーザー情報がセットされていない状態で使用する
+ </summary>
+</member>
+<member name="M:LoginSession.GetLocalIpAddress">
+ <summary>
+ ローカルIPアドレスを取得する（Access版 vmIP_ADR 相当、複数の場合カンマ区切り）
+ </summary>
+</member>
+<member name="M:AuditLogger.WriteUpdateLog(System.Int32,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,LeaseM4BS.DataAccess.CrudHelper)">
+ <summary>
+ 更新ログを1件記録する（Access版 pc_ULOG.OutputULOG 相当）
+ </summary>
+ <param name="slogNo">親操作ログ番号（WriteAuditLog の戻り値）</param>
+ <param name="tableName">対象テーブル名（例: "D_KYKH"）</param>
+ <param name="updateType">更新種別（"追加"/"更新"/"削除"）※Access版準拠で日本語</param>
+ <param name="keyName1">キー項目名1（日本語名）</param>
+ <param name="keyValue1">キー値1</param>
+ <param name="keyName2">キー項目名2（日本語名）。省略時は空文字</param>
+ <param name="keyValue2">キー値2。省略時は空文字</param>
+ <param name="rec1">更新前レコード（CSV形式）。省略時は空文字</param>
+ <param name="rec2">更新後レコード（CSV形式）。省略時は空文字</param>
+ <param name="crud">トランザクション内で使用する場合のCrudHelperインスタンス。省略時は新規作成</param>
+ <returns>採番された ulog_no。失敗時は -1</returns>
+</member>
+<member name="M:AuditLogger.WriteUpdateLogBatch(System.Int32,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.Collections.Generic.List{Npgsql.NpgsqlParameter},LeaseM4BS.DataAccess.CrudHelper)">
+ <summary>
+ SQLで取得したレコードセットの全行を更新ログに記録する
+ （Access版 p_ULOG_LOGSUB 完全準拠）
+ </summary>
+ <param name="slogNo">親操作ログ番号</param>
+ <param name="selectSql">対象レコード取得用SELECT文</param>
+ <param name="tableName">テーブル名</param>
+ <param name="updateType">更新種別（"追加"/"更新"/"削除"）</param>
+ <param name="keyField1">主キーフィールド名1（SQLカラム名）</param>
+ <param name="keyDisplayName1">主キー表示名1（日本語名）</param>
+ <param name="keyField2">主キーフィールド名2。省略時は空文字</param>
+ <param name="keyDisplayName2">主キー表示名2。省略時は空文字</param>
+ <param name="selectParams">SELECT文のパラメータ。省略時はなし</param>
+ <param name="crud">トランザクション内で使用する場合のCrudHelper。省略時は新規作成</param>
+ <returns>記録した件数。失敗時は -1</returns>
+</member>
+<member name="M:AuditLogger.WriteBkLog(System.String,System.String,System.String,System.String,System.String)">
+ <summary>
+ バックアップログを記録する（Access版 pc_BKLOG.OutputBKLOG 相当）
+ バックアップ機能本体の実装時に呼び出す
+ </summary>
+ <param name="operationName">操作名（"保存"/"復元"/"再構築"）</param>
+ <param name="operationDetail">操作内容</param>
+ <param name="fileName">バックアップファイル名</param>
+ <param name="folder">バックアップフォルダパス</param>
+ <param name="password">パスワード（暗号化して保存）。省略時は空文字</param>
+</member>
+<member name="M:AuditLogger.SerializeRecord(System.Data.DataRow)">
+ <summary>
+ DataRow の全フィールドをCSV形式にシリアライズする
+ Access版 gLOG_RecEdit (p_LOG.txt:11-27) 完全準拠
+ </summary>
+</member>
+<member name="M:AuditLogger.SerializeRecord(System.Collections.Generic.Dictionary{System.String,System.Object})">
+ <summary>
+ Dictionary の全値をCSV形式にシリアライズする
+ </summary>
+</member>
+<member name="M:AuditLogger.FormatFieldForCsv(System.Object)">
+ <summary>
+ フィールド値をCSV用にフォーマットする
+ Access版 gFldValConvForCSV (p_LOG.txt:38-91) 完全準拠
+ </summary>
+</member>
+<member name="T:SecurityChecker.AccessKindEnum">
+ <summary>
+ Access版 engACCESS_KIND に対応
+ </summary>
+</member>
+<member name="M:SecurityChecker.CanUpdate">
+ <summary>
+ 更新可否を判定する (Access版 p_SEC.gSECCHK_UPD 相当)
+ </summary>
+</member>
+<member name="M:SecurityChecker.CanUpdateKknri(System.Int32)">
+ <summary>
+ 特定の契約管理単位に対して更新権限があるか (Access版 gSECCHK_KKNRI_UPD 相当)
+ </summary>
+</member>
+<member name="M:SecurityChecker.CanRefKknri(System.Int32)">
+ <summary>
+ 特定の契約管理単位に対して参照権限があるか (Access版 gSECCHK_KKNRI_REF 相当)
+ </summary>
+</member>
+<member name="M:SecurityChecker.CanUpdateBknri(System.Int32)">
+ <summary>
+ 部門管理単位に対して更新権限があるか (Access版 gSECCHK_UPD_BKN 相当)
+ </summary>
+</member>
+<member name="M:SecurityChecker.CanRefBknri(System.Int32)">
+ <summary>
+ 部門管理単位に対して参照権限があるか
+ </summary>
+</member>
+<member name="M:SecurityChecker.ApplyMasterUpdateLimit(System.Windows.Forms.Form)">
+ <summary>
+ マスタ画面のボタン制御 (Access版 gMstUpdLimitChk 相当)
+ マスタ更新権限・ファイル出力権限に基づきボタンのEnabled制御
+ </summary>
+</member>
+<member name="M:SecurityChecker.ApplyDataUpdateLimit(System.Windows.Forms.Form,System.Int32)">
+ <summary>
+ データ画面のボタン制御 (Access版 gDataUpdLimitChk 相当)
+ AccessKind + 契約管理単位に基づき更新/参照制御
+ </summary>
+</member>
+<member name="M:SecurityChecker.ApplyListLimit(System.Windows.Forms.Form)">
+ <summary>
+ 一覧画面のボタン制御 (Access版 gListLimitChk 相当)
+ ファイル出力・印刷のみ制御
+ </summary>
+</member>
+<member name="M:SecurityChecker.GetKknriFilterSql(System.String)">
+ <summary>
+ AccessKind=3（管理単位限定）時の契約管理単位フィルタWHERE句を生成
+ Access版 pc_StartUp.gSET_FlexSecSQL 相当
+ </summary>
+ <param name="columnName">フィルタ対象のカラム名（例: "kknri_id"）</param>
+ <returns>WHERE句の条件文字列。AccessKind≠3の場合は空文字</returns>
+</member>
+<member name="M:SecurityChecker.GetBknriFilterSql(System.String)">
+ <summary>
+ AccessKindB=3（管理単位限定）時の部門管理単位フィルタWHERE句を生成
+ </summary>
+</member>
+<member name="M:SecurityChecker.SetControlEnabled(System.Windows.Forms.Form,System.String,System.Boolean)">
+ <summary>
+ フォーム内のコントロールを名前で検索してEnabled設定する
+ コントロールが見つからない場合は何もしない (Access版 gIsFoundControl + gControlLockSet 相当)
+ </summary>
+</member>
+<member name="T:PasswordValidator.PasswordPolicy">
+ <summary>
+ パスワードポリシー設定
+ </summary>
+</member>
+<member name="T:PasswordValidator.ValidationResult">
+ <summary>
+ 検証結果
+ </summary>
+</member>
+<member name="M:PasswordValidator.GetCurrentPolicy">
+ <summary>
+ LoginSessionの現在のポリシーからPasswordPolicyを生成する
+ </summary>
+</member>
+<member name="M:PasswordValidator.Validate(System.String,PasswordValidator.PasswordPolicy)">
+ <summary>
+ パスワードを検証する (Access版 mPASS_CHK に完全準拠)
+ </summary>
+</member>
+<member name="M:PasswordValidator.ValidateWithCurrentPolicy(System.String)">
+ <summary>
+ 現在のLoginSessionポリシーで検証するショートカット
+ </summary>
+</member>
+<member name="M:Form_f_flx_SEC_USER.LoadData">
+ <summary>
+ データ読込・グリッド表示
+ </summary>
+</member>
+<member name="P:Form_f_SEC_USER_INP.EditMode">
+ <summary>
+ "NEW" = 新規, "EDIT" = 編集
+ </summary>
+</member>
+<member name="P:Form_f_SEC_USER_INP.TargetUserId">
+ <summary>
+ 編集対象のユーザーID（EditMode="EDIT"の場合に設定）
+ </summary>
+</member>
+<member name="M:Form_f_SEC_USER_INP.LoadKngnComboBox">
+ <summary>
+ 権限グループComboBoxにデータをバインド
+ </summary>
+</member>
+<member name="M:Form_f_SEC_USER_INP.LoadUserData(System.Int32)">
+ <summary>
+ 編集モード: 既存ユーザーデータを読み込んでフォームにセット
+ </summary>
+</member>
+<member name="M:Form_f_SEC_KNGN_INP.LoadKngnData(System.Int32)">
+ <summary>
+ 既存権限グループデータを読み込む
+ </summary>
+</member>
+<member name="M:Form_f_SEC_KNGN_INP.cmd_Add_KKNRI_Click(System.Object,System.EventArgs)">
+ <summary>
+ 契約管理単位 追加ボタン (＞)
+ </summary>
+</member>
+<member name="M:Form_f_SEC_KNGN_INP.cmd_Del_KKNRI_Click(System.Object,System.EventArgs)">
+ <summary>
+ 契約管理単位 削除ボタン (＜)
+ </summary>
+</member>
+<member name="P:Form_f_SEC_KNGN_INP_SUB.KknriId">
+ <summary>
+ 対象の契約管理単位ID
+ </summary>
+</member>
+<member name="P:Form_f_SEC_KNGN_INP_SUB.DisplayText">
+ <summary>
+ 表示テキスト（コード - 名称）
+ </summary>
+</member>
+<member name="P:Form_f_SEC_KNGN_INP_SUB.SelectedAccessKind">
+ <summary>
+ 選択されたアクセス種別（1=変更, 2=参照）
+ </summary>
+</member>
+<member name="M:Form_f_CHANGE_PASSWORD.cmd_Jikko_Click(System.Object,System.EventArgs)">
+ <summary>
+ 実行ボタン — パスワード変更処理
+ Access版 f_CHANGE_PASSWORD.cmd_Jikko_Click に準拠
+ </summary>
+</member>
+<member name="M:Form_f_LOGIN_JET.VerifyPassword(System.String,System.String)">
+ <summary>
+ パスワードを検証する
+ 1. SHA256ハッシュとして比較
+ 2. 一致しなければ平文として比較（フォールバック）
+ </summary>
+</member>
+<member name="M:Form_f_LOGIN_JET.ComputeSha256Hash(System.String)">
+ <summary>
+ SHA256ハッシュを計算する
+ </summary>
+</member>
+<member name="M:Form_f_LOGIN_JET.DecryptAccessPassword(System.String)">
+ <summary>
+ Access版 pc_Encrypt.gDecrypt 互換の復号処理
+ 暗号化キー: "ILTEX KUBOKI&amp;TANI"
+ 形式: 先頭4文字がシード値、以降4文字ごとに16進数の暗号化データ
+ </summary>
+</member>
+<member name="M:Form_f_LOGIN_JET.TryDecryptWithSeed(System.String,System.String)">
+ <summary>
+ 先頭4文字をseed、残りをデータとして復号を試みる
+ </summary>
+</member>
+<member name="M:Form_f_LOGIN_JET.TryDecryptData(System.String,System.String,System.Int64)">
+ <summary>
+ 指定されたseed値でデータ文字列を復号する。
+ 復号結果が印字可能文字のみで構成される場合に成功と判定する。
+ </summary>
+</member>
+<member name="T:Form_f_KYKM_CHUUKI_SUB_GSON">
+ <summary>
+ 減損サブ画面 (f_KYKM_CHUUKI_SUB_GSON)
+ d_gson の一覧を表示し、選択した line_id を返す（削除対象選択用）。
+ </summary>
+</member>
+<member name="P:Form_f_KYKM_CHUUKI_SUB_GSON.SelectedLineId">
+ <summary>ダイアログ終了時に選択中の line_id を返す（-1 = 未選択）</summary>
+</member>
+<member name="P:Form_f_KYKM_CHUUKI_SUB_GSON.KykmId">
+ <summary>外部からパラメータをセット（Double互換）</summary>
+</member>
+<member name="M:Form_f_KYKM_CHUUKI_SUB_GSON.SetParams(System.Int32)">
+ <summary>外部からパラメータをセット</summary>
+</member>
+<member name="M:Form_f_KYKM_CHUUKI_SUB_GSON.txt_GSON_DT_Leave(System.Object,System.EventArgs)">
+ <summary>減損年月: 月初日に正規化 (yyyy/MM → yyyy/MM/01)</summary>
+</member>
+<member name="M:Form_f_KYKM_CHUUKI_SUB_GSON.txt_GSON_RYO_Leave(System.Object,System.EventArgs)">
+ <summary>減損金額変更 → 累計額を再計算してDB更新</summary>
+</member>
+<member name="M:Form_f_KYKM_CHUUKI_SUB_GSON.RecalcGsonRkei">
+ <summary>全減損行の累計額(gson_rkei)を再計算</summary>
+</member>
+<member name="M:Form_f_仕訳出力標準_設定_MAIN.CheckRequiredFields(System.Collections.Generic.Dictionary{System.String,System.Object},System.String)">
+ <summary>
+ ワークテーブルの_FLDNM/_CNSTNMフィールドの必須チェック。
+ OUT_Fがtrueのレコードで、対応する_FLDNMまたは_CNSTNMが空の場合に警告。
+ </summary>
+</member>
+<member name="M:Form_f_仕訳出力標準_設定_MAIN.GetBoolFromWorkTable(System.Collections.Generic.Dictionary{System.String,System.Object},System.String)">
+ <summary>
+ DictionaryからBooleanを安全に取得する（DBNull/Nothing対応）
+ </summary>
+</member>
+<member name="M:Form_f_仕訳出力標準_設定_MAIN.IsNullOrEmpty(System.Object)">
+ <summary>
+ オブジェクトがNull/DBNull/空文字列かどうかを判定する
+ </summary>
+</member>
+<member name="M:Form_f_仕訳出力標準_設定_SH.Form_f_仕訳出力標準_設定_SH_Load(System.Object,System.EventArgs)">
+ <summary>
+ Form_Load: Access版Form_Openに対応。全FLDNMコンボボックスにRowSource初期化後、ワークテーブルからデータをロード。
+ </summary>
+</member>
+<member name="M:Form_f_仕訳出力標準_設定_SH.InitializeComboBoxItems">
+ <summary>
+ 全FLDNMコンボボックスに選択肢を設定する。
+ cmb_SWKSH_KEIJO_DT_KINDはDesigner.vbで別途設定済みのためスキップ。
+ </summary>
+</member>
+<member name="M:Form_f_仕訳出力標準_設定_SH.LoadDataFromWorkTable">
+ <summary>
+ ワークテーブル tw_f_仕訳出力標準_設定_swksh から1行読み込み、各コントロールに値を設定する。
+ Access版 RecordSource="tw_f_仕訳出力標準_設定_SWKSH" に対応。
+ </summary>
+</member>
+<member name="M:Form_f_仕訳出力標準_設定_SH.SaveDataToWorkTable">
+ <summary>
+ 各コントロールの値をワークテーブル tw_f_仕訳出力標準_設定_swksh に書き戻す。
+ Access版フォームクローズ時の自動バインディング書き戻しに対応。
+ </summary>
+</member>
+<member name="M:Form_f_仕訳出力標準_設定_SH.Form_f_仕訳出力標準_設定_SH_FormClosing(System.Object,System.Windows.Forms.FormClosingEventArgs)">
+ <summary>
+ FormClosing: フォームを閉じる前にワークテーブルへ保存する。
+ </summary>
+</member>
+<member name="M:Form_f_仕訳出力標準_設定_SH.Form_f_仕訳出力標準_設定_SH_FormClosed(System.Object,System.Windows.Forms.FormClosedEventArgs)">
+ <summary>
+ FormClosed: SetteiHelperを破棄する。
+ </summary>
+</member>
+<member name="M:Form_f_仕訳出力標準_設定_SH.cmd_CLOSE_Click(System.Object,System.EventArgs)">
+ <summary>
+ 戻るボタン: フォームを閉じる。
+ </summary>
+</member>
+<member name="M:Form_f_仕訳出力標準_設定_KJ.Form_f_仕訳出力標準_設定_KJ_Load(System.Object,System.EventArgs)">
+ <summary>
+ Form_Load: Access版Form_Openに対応。全FLDNMコンボボックスにRowSource初期化後、ワークテーブルからデータをロード。
+ </summary>
+</member>
+<member name="M:Form_f_仕訳出力標準_設定_KJ.InitializeComboBoxItems">
+ <summary>
+ 全FLDNMコンボボックスに選択肢を設定する。
+ </summary>
+</member>
+<member name="M:Form_f_仕訳出力標準_設定_KJ.LoadDataFromWorkTable">
+ <summary>
+ SetteiHelper.LoadFromWorkTable でワークテーブルの1行目をDictionary取得し、
+ 各コントロール（txt_/chk_/cmb_）に値を設定する。
+ </summary>
+</member>
+<member name="M:Form_f_仕訳出力標準_設定_KJ.SaveDataToWorkTable">
+ <summary>
+ 全コントロール（txt_/chk_/cmb_）の値をDictionaryに集約し、
+ SetteiHelper.UpdateWorkTable でワークテーブルを更新する。
+ </summary>
+</member>
+<member name="M:Form_f_仕訳出力標準_設定_KJ.cmd_CLOSE_Click(System.Object,System.EventArgs)">
+ <summary>
+ 戻るボタン: フォームを閉じる。
+ </summary>
+</member>
+<member name="M:Form_f_仕訳出力標準_設定_KJ.ControlNameToColumnName(System.Windows.Forms.Control)">
+ <summary>
+ コントロール名からワークテーブルのカラム名を導出する。
+ txt_SWKKJ_SSN1_1D1_CNSTCD → "swkkj_ssn1_1d1_cnstcd"
+ chk_SWKKJ_SSN1_OUT_F → "swkkj_ssn1_out_f"
+ cmb_SWKKJ_SSN1_1D1_FLDNM → "swkkj_ssn1_1d1_fldnm"
+ 対象外コントロールの場合はNothingを返す。
+ </summary>
+</member>
+<member name="M:Form_f_仕訳出力標準_設定_KJ.SafeToString(System.Object)">
+ <summary>
+ DBNull/Nothing対応の文字列変換
+ </summary>
+</member>
+<member name="M:Form_f_仕訳出力標準_設定_KJ.SafeToBool(System.Object)">
+ <summary>
+ DBNull/Nothing対応のBoolean変換
+ </summary>
+</member>
+<member name="M:Form_f_仕訳出力標準_設定_SM.Form_f_仕訳出力標準_設定_SM_Load(System.Object,System.EventArgs)">
+ <summary>
+ Form_Load: Access版Form_Openに対応。全FLDNMコンボボックスにRowSource初期化後、ワークテーブルからデータをロード。
+ </summary>
+</member>
+<member name="M:Form_f_仕訳出力標準_設定_SM.InitializeComboBoxItems">
+ <summary>
+ 全FLDNMコンボボックスに選択肢を設定する。
+ SM画面にはKEIJO_DT_KINDコンボボックスは無い。
+ </summary>
+</member>
+<member name="M:Form_f_仕訳出力標準_設定_SM.LoadDataFromWorkTable">
+ <summary>
+ ワークテーブル tw_f_仕訳出力標準_設定_swksm の1行目を読み込み、
+ 画面上の全コントロール（txt_SWKSM_*, chk_SWKSM_*, cmb_SWKSM_*）に値を設定する。
+ コントロール名→カラム名変換: プレフィックス(txt_/chk_/cmb_)を除去して小文字化。
+ </summary>
+</member>
+<member name="M:Form_f_仕訳出力標準_設定_SM.SaveDataToWorkTable">
+ <summary>
+ 画面上の全コントロールの値をワークテーブル tw_f_仕訳出力標準_設定_swksm に書き戻す。
+ FormClosingイベントで呼び出される。
+ </summary>
+</member>
+<member name="M:Form_f_仕訳出力標準_設定_SM.cmd_CLOSE_Click(System.Object,System.EventArgs)">
+ <summary>
+ 戻るボタン: フォームを閉じる。
+ </summary>
+</member>
+<member name="M:Form_f_仕訳出力標準_設定_SM.Form_f_仕訳出力標準_設定_SM_FormClosing(System.Object,System.Windows.Forms.FormClosingEventArgs)">
+ <summary>
+ FormClosing: フォームを閉じる前にワークテーブルへ書き戻す。
+ </summary>
+</member>
+<member name="M:Form_f_仕訳出力標準_設定_SM.Form_f_仕訳出力標準_設定_SM_FormClosed(System.Object,System.Windows.Forms.FormClosedEventArgs)">
+ <summary>
+ FormClosed: SetteiHelperを破棄する。
+ </summary>
+</member>
+<member name="M:Form_f_仕訳出力標準_設定_SM.GetColumnNameFromControl(System.Windows.Forms.Control)">
+ <summary>
+ コントロール名からワークテーブルのカラム名を取得する。
+ txt_SWKSM_XXX → "swksm_xxx", chk_SWKSM_XXX → "swksm_xxx", cmb_SWKSM_XXX → "swksm_xxx"
+ 対象外のコントロールはNothingを返す。
+ </summary>
+</member>
+<member name="M:Form_f_仕訳出力標準_設定_SM.SafeToString(System.Object)">
+ <summary>
+ オブジェクトを安全に文字列に変換する（DBNull/Nothing対応）
+ </summary>
+</member>
+<member name="M:Form_f_仕訳出力標準_設定_SM.SafeToBool(System.Object)">
+ <summary>
+ オブジェクトを安全にBooleanに変換する（DBNull/Nothing対応）
+ </summary>
+</member>
+<member name="T:CtbRecord">
+ <summary>
+ CTBレコード: ctb_lease_integrated + ctb_dept_allocation を統合した1レコード
+ 1レコード = 1契約 × 1資産 × 1配賦部門
+ ※種別固有情報はctb_property_attribute（EAV）に移行済み
+ </summary>
+</member>
+<member name="P:CtbRecord.DeptAllocationDisplay">
+ <summary>
+ 配賦部門の表示文字列（例: "本社(100%)"）
+ </summary>
+</member>
+<member name="T:CtbDeptAllocation">
+ <summary>
+ 配賦明細: 資産入力画面からの戻り値用
+ </summary>
+</member>
+<member name="T:CtbDataStore">
+ <summary>
+ CTBデータストア: DB永続化を一次的に行い、メモリキャッシュも保持するシングルトン
+ DB接続失敗時はメモリのみで動作（フォールバック）
+ </summary>
+</member>
+<member name="M:CtbDataStore.Add(CtbRecord)">
+ <summary>
+ レコード追加: DB永続化→メモリキャッシュ追加
+ </summary>
+</member>
+<member name="M:CtbDataStore.SaveToDb(System.Collections.Generic.List{CtbRecord})">
+ <summary>
+ 複数レコードをDB永続化 + メモリキャッシュ更新
+ </summary>
+</member>
+<member name="M:CtbDataStore.DeleteByContractNo(System.String)">
+ <summary>
+ 契約番号を指定して論理削除（DB + メモリキャッシュ）
+ </summary>
+</member>
+<member name="M:CtbDataStore.RefreshFromDb">
+ <summary>
+ DBからメモリキャッシュをリフレッシュ
+ </summary>
+</member>
+<member name="P:CtbDataStore.IsDbAvailable">
+ <summary>DB接続が利用可能かどうか</summary>
+</member>
+<member name="T:CtbRepository">
+ <summary>
+ CTB DB persistence: ctb_lease_integrated / ctb_dept_allocation / ctb_contract_property
+ </summary>
+</member>
+<member name="M:CtbRepository.InsertAll(System.Collections.Generic.List{CtbRecord})">
+ <summary>
+ CTBレコード群をDBに一括INSERT（1トランザクション）
+ ctb_lease_integrated + ctb_contract_property + ctb_contract_property_attribute + ctb_dept_allocation
+ </summary>
+</member>
+<member name="M:CtbRepository.InsertLeaseIntegrated(Npgsql.NpgsqlConnection,Npgsql.NpgsqlTransaction,CtbRecord)">
+ <summary>
+ ctb_lease_integrated INSERT（資産情報はctb_contract_propertyに移行済みのため含まない）
+ </summary>
+</member>
+<member name="M:CtbRepository.UpdateByContractNo(CtbRecord)">
+ <summary>
+ 契約番号+物件番号を指定してCTBレコードを更新（1トランザクション）
+ ctb_lease_integrated + ctb_contract_property + ctb_contract_property_attribute + ctb_dept_allocation
+ </summary>
+</member>
+<member name="M:CtbRepository.SoftDeleteByContractNo(System.String)">
+ <summary>
+ 契約番号を指定してCTBレコードを論理削除（split_status='deleted'に設定）
+ </summary>
+</member>
+<member name="M:CtbRepository.UpsertAll(System.Collections.Generic.List{CtbRecord})">
+ <summary>
+ CTBレコード群をUPSERT（INSERT or UPDATE、1トランザクション）
+ 既存レコード（contract_no+property_noで一致）はUPDATE、なければINSERT
+ </summary>
+</member>
+<member name="M:CtbRepository.SelectAll">
+ <summary>
+ DBからCTBレコードを全件取得（ctb_contract_property + ctb_dept_allocation JOIN）
+ 資産情報はctb_contract_propertyから取得する
+ </summary>
+</member>
+<member name="M:CtbRepository.SelectByContractNo(System.String)">
+ <summary>
+ 契約番号を指定してCTBレコードを取得する
+ </summary>
+</member>
+<member name="M:CtbRepository.MapReaderToCtbRecord(Npgsql.NpgsqlDataReader)">
+ <summary>
+ NpgsqlDataReader → CtbRecord マッピング
+ 資産情報はctb_contract_property（p.）から取得
+ </summary>
+</member>
+<member name="T:ContractDataMapper">
+ <summary>
+ d_kykh（マイグレーション側）と ctb_contract_header（新リース側）間の
+ ID↔コード変換、およびマスタ逆引きを行うユーティリティクラス。
+ </summary>
+</member>
+<member name="M:ContractDataMapper.GetKkbnName(System.Int16)">
+ <summary>
+ kkbn_id から契約区分名を取得する。
+ </summary>
+</member>
+<member name="M:ContractDataMapper.GetLcptInfo(System.Int32)">
+ <summary>
+ lcpt_id からリース会社情報（コード, 名称）を取得する。
+ </summary>
+</member>
+<member name="M:ContractDataMapper.GetKknriInfo(System.Int32)">
+ <summary>
+ kknri_id から管理部門情報（コード, 名称）を取得する。
+ </summary>
+</member>
+<member name="M:ContractDataMapper.GetKkbnId(System.String)">
+ <summary>
+ 契約区分ComboBoxの選択テキストから kkbn_id を取得する。
+ </summary>
+</member>
+<member name="M:ContractDataMapper.GetLcptId(System.Data.DataTable,System.Int32)">
+ <summary>
+ DataTable + 選択インデックスから lcpt_id を取得する。
+ </summary>
+</member>
+<member name="M:ContractDataMapper.GetKknriId(System.Data.DataTable,System.Int32)">
+ <summary>
+ DataTable + 選択インデックスから kknri_id を取得する。
+ </summary>
+</member>
+<member name="M:ContractDataMapper.FindKkbnIndex(System.Windows.Forms.ComboBox,System.Int16)">
+ <summary>
+ kkbn_id から契約区分ComboBox内のインデックスを特定する。
+ </summary>
+</member>
+<member name="M:ContractDataMapper.FindLcptIndex(System.Data.DataTable,System.Int32)">
+ <summary>
+ lcpt_id からリース会社ComboBox内のインデックスを特定する。
+ </summary>
+</member>
+<member name="M:ContractDataMapper.FindKknriIndex(System.Data.DataTable,System.Int32)">
+ <summary>
+ kknri_id から管理部門ComboBox内のインデックスを特定する。
+ </summary>
+</member>
+<member name="M:ContractDataMapper.GetNextKykhId">
+ <summary>
+ d_kykh の次の kykh_id を採番する（MAX+1）。
+ </summary>
+</member>
+<member name="T:PropertyRepository">
+ <summary>
+ ctb_contract_property / ctb_contract_property_attribute / m_property_attribute_def のDB操作
+ </summary>
+</member>
+<member name="M:PropertyRepository.GetAttributeDefs(System.String)">
+ <summary>
+ 指定した資産カテゴリの属性定義一覧を取得する
+ </summary>
+</member>
+<member name="M:PropertyRepository.InsertProperty(Npgsql.NpgsqlConnection,Npgsql.NpgsqlTransaction,PropertyRecord)">
+ <summary>
+ 物件レコードをINSERTし、property_idを返す
+ </summary>
+</member>
+<member name="M:PropertyRepository.InsertPropertyAttributes(Npgsql.NpgsqlConnection,Npgsql.NpgsqlTransaction,System.Int32,System.Collections.Generic.Dictionary{System.Int32,System.String})">
+ <summary>
+ EAV属性値を一括INSERT
+ </summary>
+</member>
+<member name="M:PropertyRepository.GetPropertyAttributes(System.Int32,System.String)">
+ <summary>
+ 指定した物件のEAV属性値を定義付きで取得する
+ </summary>
+</member>
+<member name="M:PropertyRepository.GetByCtbId(System.Int32)">
+ <summary>
+ ctb_idから物件レコードを取得
+ </summary>
+</member>
+<member name="T:PropertyAttributeDef">
+ <summary>
+ 属性定義マスタレコード
+ </summary>
+</member>
+<member name="T:PropertyAttributeValue">
+ <summary>
+ 属性値（定義 + 値のペア）: 画面表示用
+ </summary>
+</member>
+<member name="T:PropertyRecord">
+ <summary>
+ 物件マスタレコード
+ </summary>
+</member>
+<member name="P:PropertyRecord.Attributes">
+ <summary>EAV属性値: key=attr_def_id, value=属性値テキスト</summary>
+</member>
+<member name="P:PropertyRecord.DeptAllocations">
+ <summary>配賦情報</summary>
+</member>
+<member name="M:FrmAssetDetailEntry.UpdateCategorySpecificLabel">
+ <summary>
+ 種別固有情報のGroupBoxラベルをカテゴリに応じて動的に変更する。
+ </summary>
+</member>
+<member name="P:FrmLeaseContractMain.InitContractNo">
+ <summary>
+ 新規登録時に外部から設定される契約番号（自動採番値）
+ </summary>
+</member>
+<member name="P:FrmLeaseContractMain.KykhId">
+ <summary>
+ d_kykhモードで使用する契約ID。0の場合は新規、0より大きい場合は編集。
+ </summary>
+</member>
+<member name="F:FrmLeaseContractMain._assetCtbMap">
+ <summary>
+ 資産番号 → CTBレコード(種別固有データ含む)のマッピング
+ </summary>
+</member>
+<member name="E:FrmLeaseContractMain.ContractRegistered">
+ <summary>
+ 登録ボタン押下時に発火するイベント。契約一覧画面へデータを渡す。
+ </summary>
+</member>
+<member name="T:FrmLeaseContractMain.ContractRegisteredEventArgs">
+ <summary>
+ 契約登録イベントの引数
+ </summary>
+</member>
+<member name="M:FrmLeaseContractMain.ApplyInitialValues">
+ <summary>
+ 外部から設定された初期値（自動採番値）をコントロールに反映する。
+ Tag に契約番号が設定されていれば編集モードとしてデータをロードする。
+ </summary>
+</member>
+<member name="M:FrmLeaseContractMain.LoadContractData(System.String)">
+ <summary>
+ 契約番号を指定してCTBテーブルからデータを取得し、タブ1のコントロールに初期表示する。
+ DB取得失敗時はCtbDataStoreからフォールバック取得する。
+ </summary>
+</member>
+<member name="M:FrmLeaseContractMain.SetComboByCode(System.Windows.Forms.ComboBox,System.Data.DataTable,System.String,System.String)">
+ <summary>
+ ComboBoxのDataTableからコード値を検索し、該当するインデックスを選択する。
+ </summary>
+</member>
+<member name="M:FrmLeaseContractMain.LoadAssetsFromRecords(System.Collections.Generic.List{CtbRecord})">
+ <summary>
+ CTBレコード群からdgvAssetsに資産データをバインドする。
+ 同一契約番号の複数レコード（property_no別）を各行に表示する。
+ </summary>
+</member>
+<member name="M:FrmLeaseContractMain.OnRegisterClick(System.Object,System.EventArgs)">
+ <summary>
+ 登録ボタンクリック時の処理
+ </summary>
+</member>
+<member name="M:FrmLeaseContractMain.ValidateInput">
+ <summary>
+ 保存前の入力チェック。エラーがあれば MessageBox を表示し False を返す。
+ </summary>
+</member>
+<member name="M:FrmLeaseContractMain.SaveToKykh(System.Boolean)">
+ <summary>
+ 画面の契約基本情報を d_kykh テーブルに INSERT/UPDATE する。
+ </summary>
+ <returns>保存した kykh_id</returns>
+</member>
+<member name="M:FrmLeaseContractMain.SyncToCtb(System.String)">
+ <summary>
+ d_kykh保存後、ctb_contract_header に同期する。
+ SP sp_migrate_d_kykh_to_ctb を呼び出す。
+ </summary>
+</member>
+<member name="M:FrmLeaseContractMain.LoadFromKykh(System.Double)">
+ <summary>
+ d_kykh から契約データを取得し、契約タブのコントロールに表示する。
+ </summary>
+</member>
+<member name="M:FrmLeaseContractMain.LoadPropertyFromCtb(System.Int32)">
+ <summary>
+ d_kykm から物件明細を取得し、dgvAssets に表示する。
+ </summary>
+ <summary>
+ ctb_contract_property から物件明細を取得し、dgvAssets に表示する。
+ ctb にデータがない場合は d_kykm からフォールバック読込する。
+ </summary>
+</member>
+<member name="M:FrmLeaseContractMain.BuildAccSchTopRowSection">
+ <summary>＜現契約期間＞ + ＜現支払情報＞ (横並び)</summary>
+</member>
+<member name="M:FrmLeaseContractMain.BuildAccSchAccountingSection">
+ <summary>＜会計期間＞ 統合表形式</summary>
+</member>
+<member name="M:FrmLeaseContractMain.BuildAccSchMatrixSection">
+ <summary>返済スケジュールマトリックス (フラット集計表形式)</summary>
+</member>
+<member name="M:FrmLeaseContractMain.BuildAccChangeHistorySection">
+ <summary>＜変更履歴＞</summary>
+</member>
+<member name="M:FrmLeaseContractMain.UpdateAccountingTabValues">
+ <summary>
+ 契約タブ・初回金タブの入力値を会計タブに反映し、各種会計金額を自動計算する。
+ 企業会計基準第34号に基づく当初認識（使用権資産・リース負債）を算定する。
+ </summary>
+</member>
+<member name="M:FrmLeaseContractMain.SyncTab1ToInitialCost">
+ <summary>
+ タブ1（契約入力）→ タブ2（初回金）へ契約参照情報を同期する。
+ </summary>
+</member>
+<member name="M:FrmLeaseContractMain.SyncTab1ToSublease">
+ <summary>
+ タブ1（契約入力）→ タブ4（転貸）へ元契約の基本情報を同期する。
+ </summary>
+</member>
+<member name="M:FrmLeaseContractMain.SyncJudgeToAccounting">
+ <summary>
+ タブ5（リース判定）→ タブ3（会計）へ判定結果を反映する。
+ 判定結果に基づき会計処理区分の表示を自動設定する。
+ このメソッドは判定→会計の一方向同期であり循環は起こらないため、
+ _isSyncingData の影響を受けずに実行できる。
+ RecalcJudge() から呼ばれる場合は _isSyncingData = True の状態であるため、
+ _isSyncingData によるガードは行わない。
+ </summary>
+</member>
+<member name="M:FrmLeaseContractMain.SetAccountingMatrixEnabled(System.Boolean)">
+ <summary>
+ 会計タブの返済スケジュールマトリックス（使用権資産・リース負債・除去債務）の
+ 有効/無効を切り替える。オフバランス時は入力不要のため無効化する。
+ </summary>
+</member>
+<member name="M:FrmLeaseContractMain.CalcLeaseMonthsToNum">
+ <summary>
+ 開始日・終了日・無償期間からリース期間を計算し、numLeaseMonths に反映する。
+ </summary>
+</member>
+<member name="M:FrmLeaseContractMain.SyncTab1ToJudge">
+ <summary>
+ タブ1（契約入力）→ タブ5（リース判定）へデータを片方向同期する。
+ イベント循環を _isSyncingData フラグで回避する。
+ </summary>
+</member>
+<member name="M:FrmLeaseContractMain.CalcMonthlyPaymentTotal">
+ <summary>
+ 月額支払グリッド (dgvMonthlyPayments) の税抜合計を算出する。
+ </summary>
+</member>
+<member name="M:FrmLeaseContractMain.GetNextAssetNo">
+ <summary>
+ DBとメモリストアと画面上の未登録資産から次の資産番号を生成する
+ </summary>
+</member>
+<member name="T:FrmFlexMenu">
+ <summary>
+ フレックスメニュー画面
+ 各機能へアクセスするためのポータル画面。
+ メニューバーから子画面（UserControl）を切り替えて表示する。
+ </summary>
+</member>
+<member name="F:FrmFlexMenu._activeButton">
+ <summary>
+ 現在アクティブなメニューボタン
+ </summary>
+</member>
+<member name="F:FrmFlexMenu._currentContent">
+ <summary>
+ 現在表示中の子画面（UserControl）
+ </summary>
+</member>
+<member name="M:FrmFlexMenu.#ctor(LeaseM4BS.DataAccess.UserInfo)">
+ <summary>ログイン後に使用するコンストラクタ</summary>
+</member>
+<member name="M:FrmFlexMenu.SetupMenuButtons">
+ <summary>
+ メニューボタンの共通イベントハンドラを設定する
+ </summary>
+</member>
+<member name="M:FrmFlexMenu.MenuButton_Click(System.Object,System.EventArgs)">
+ <summary>
+ メニューボタンクリック時の共通処理
+ </summary>
+</member>
+<member name="M:FrmFlexMenu.SwitchContent(System.Windows.Forms.Button)">
+ <summary>
+ コンテンツパネルの子画面を切り替える
+ </summary>
+</member>
+<member name="M:FrmFlexMenu.CreateContentForButton(System.Windows.Forms.Button)">
+ <summary>
+ メニューボタンに対応する子画面（UserControl）を生成する
+ </summary>
+</member>
+<member name="M:FrmFlexMenu.ApplyPermissions">
+ <summary>ロールに基づいて各メニューボタンの Enabled を設定</summary>
+</member>
+<member name="M:FrmFlexMenu.GetFirstAccessibleButton">
+ <summary>Enabled=True の最初のメニューボタンを返す（全無効時はNothing）</summary>
+</member>
+<member name="T:FrmFlexContract">
+ <summary>
+ 契約書（フレックス）画面
+ CTBデータストアからCTBレコード（管理ID単位）を一覧表示する。
+ </summary>
+</member>
+<member name="M:FrmFlexContract.GetNextContractNo">
+ <summary>
+ DBとメモリストアから次の契約番号を生成する
+ </summary>
+</member>
+<member name="M:FrmFlexContract.ParseContractCounter(System.String)">
+ <summary>
+ 契約番号 "LC-YYYY-NNNN" からカウンタ部分を取得する
+ </summary>
+</member>
+<member name="M:FrmFlexContract.ApplyGridStyles">
+ <summary>
+ DataGridView のヘッダースタイルを設定する
+ </summary>
+</member>
+<member name="M:FrmFlexContract.LoadCtbData">
+ <summary>
+ CTBデータストアからレコードを読み込んでグリッドに表示する
+ </summary>
+</member>
+<member name="M:FrmFlexContract.btnSearch_Click(System.Object,System.EventArgs)">
+ <summary>
+ 検索ボタンクリック時の処理
+ </summary>
+</member>
+<member name="M:FrmFlexContract.btnNewEntry_Click(System.Object,System.EventArgs)">
+ <summary>
+ 新規登録ボタンクリック時の処理
+ FrmLeaseContractMain を新規作成モードで開く
+ </summary>
+</member>
+<member name="M:FrmFlexContract.btnEdit_Click(System.Object,System.EventArgs)">
+ <summary>
+ 変更ボタンクリック時の処理
+ グリッドで選択されている行の契約番号を取得し、FrmLeaseContractMain を編集モードで開く
+ </summary>
+</member>
+<member name="M:FrmFlexContract.btnInquiry_Click(System.Object,System.EventArgs)">
+ <summary>
+ 照会ボタンクリック時の処理
+ グリッドで選択されている行の契約番号を取得し、FrmLeaseContractMain を読み取り専用モードで開く
+ </summary>
+</member>
+<member name="M:FrmFlexContract.GetSelectedContractNo">
+ <summary>
+ グリッドで選択されている行の契約番号を取得する
+ </summary>
+</member>
+<member name="M:FrmFlexContract.SearchContracts">
+ <summary>
+ 検索条件に基づいて契約一覧を取得・表示する
+ </summary>
+</member>
+<member name="M:FrmFlexContract.dgvContractList_CellDoubleClick(System.Object,System.Windows.Forms.DataGridViewCellEventArgs)">
+ <summary>
+ グリッド行ダブルクリック時に FrmLeaseContractMain を編集モードで開く
+ </summary>
+</member>
+<member name="M:FrmFlexContract.OpenContractMain(System.String,FrmFlexContract.ContractOpenMode)">
+ <summary>
+ FrmLeaseContractMain を指定モードで開く
+ </summary>
+</member>
+<member name="M:FrmFlexContract.OnContractRegistered(System.Object,FrmLeaseContractMain.ContractRegisteredEventArgs)">
+ <summary>
+ 契約登録イベントハンドラ: 登録完了後にCTBデータストアから一覧を再読込する
+ </summary>
+</member>
+<member name="F:FrmFlexContract.ContractOpenMode.NewEntry">
+ <summary>新規登録</summary>
+</member>
+<member name="F:FrmFlexContract.ContractOpenMode.Edit">
+ <summary>変更（編集）</summary>
+</member>
+<member name="F:FrmFlexContract.ContractOpenMode.Inquiry">
+ <summary>照会（読み取り専用）</summary>
+</member>
+<member name="T:FrmFlexROUAsset">
+ <summary>
+ 使用権資産（フレックス）画面 - プレースホルダ
+ </summary>
+</member>
+<member name="T:FrmFlexMonthlyPayments">
+ <summary>
+ 月次支払（フレックス）画面 - プレースホルダ
+ </summary>
+</member>
+<member name="T:FrmFlexMonthlyAccounting">
+ <summary>
+ 月次会計（フレックス）画面 - プレースホルダ
+ </summary>
+</member>
+<member name="T:FrmFlexPeriodBalance">
+ <summary>
+ 期間残高（フレックス）画面 - プレースホルダ
+ </summary>
+</member>
+<member name="T:FrmFlexTaxAdjustment">
+ <summary>
+ 税法調整（フレックス）画面 - プレースホルダ
+ </summary>
+</member>
+<member name="T:PopupBaseForm">
+ <summary>
+ ポップアップ画面の共通基本クラス。
+ 画面表示時にデスクトップの作業領域内に収まるようサイズ・位置を自動補正する。
+ </summary>
+</member>
+<member name="M:PopupBaseForm.#ctor">
+ <summary>
+ デザイナー用コンストラクタ。直接インスタンス化を防止（派生クラスのみ使用可）。
+ </summary>
+</member>
+<member name="M:PopupBaseForm.OnLoad(System.EventArgs)">
+ <summary>
+ フォーム表示時に作業領域内に収まるようサイズ・位置を補正する。
+ </summary>
+</member>
+<member name="M:PopupBaseForm.AdjustToWorkingArea">
+ <summary>
+ 画面のサイズと位置をデスクトップ作業領域内に収める。
+ 高さが作業領域を超える場合は自動縮小する。
+ 上端がマイナス座標にならないことを保証する。
+ </summary>
+</member>
+<member name="T:Form_f_KYKH">
+ <summary>
+ 契約書主画面 (f_KYKH)
+ Access版 f_KYKH / pc_f_KYKH 相当。
+ d_kykh を表示・編集する。物件画面(f_KYKM)へのナビゲーション。
+ </summary>
+</member>
+<member name="M:Form_f_KYKH.SetParams(System.Double)">
+ <summary>外部から契約ID をセット</summary>
+</member>
+<member name="M:Form_f_KYKH.SetControlsEnabled(System.Boolean)">
+ <summary>入力可能フィールドのEnabled/ReadOnly を切り替える</summary>
+</member>
+<member name="M:Form_f_KYKH.cmd_TOUROKU_Click(System.Object,System.EventArgs)">
+ <summary>変更登録 (UPDATE d_kykh)</summary>
+</member>
+<member name="M:Form_f_KYKH.cmd_REVISE_Click(System.Object,System.EventArgs)">
+ <summary>修正モードに切り替え</summary>
+</member>
+<member name="M:Form_f_KYKH.cmd_SAILEASE_Click(System.Object,System.EventArgs)">
+ <summary>再リース処理</summary>
+</member>
+<member name="M:Form_f_KYKH.cmd_KAIYAKU_Click(System.Object,System.EventArgs)">
+ <summary>中途解約：物件がある場合 f_KAIYAK を開く</summary>
+</member>
+<member name="M:Form_f_KYKH.cmd_ROLLBACK_SAI_Click(System.Object,System.EventArgs)">
+ <summary>再リース取消</summary>
+</member>
+<member name="M:Form_f_KYKH.cmd_DELETE_Click(System.Object,System.EventArgs)">
+ <summary>削除（d_kykh + d_kykm をトランザクションで削除）</summary>
+</member>
+<member name="M:Form_f_KYKH.cmd_MODE_RESET_Click(System.Object,System.EventArgs)">
+ <summary>モードリセット：編集破棄し照会モードに戻る</summary>
+</member>
+<member name="M:Form_f_KYKH.cmd_取込_Click(System.Object,System.EventArgs)">
+ <summary>取込み（未実装）</summary>
+</member>
+<member name="M:Form_f_KYKH.cmd_CLEAR_Click(System.Object,System.EventArgs)">
+ <summary>クリア：画面の入力値をリセット</summary>
+</member>
+<member name="M:Form_f_KYKH.cmd_物件画面_Click(System.Object,System.EventArgs)">
+ <summary>物件画面を開く（Form_f_KYKM）</summary>
+</member>
+<member name="M:Form_f_KYKH.cmd_料率_Click(System.Object,System.EventArgs)">
+ <summary>料率マスタ参照</summary>
+</member>
+<member name="M:Form_f_KYKH.cmd_税率_Click(System.Object,System.EventArgs)">
+ <summary>税率マスタ参照</summary>
+</member>
+<member name="M:Form_f_KYKH.CalcAndSetEndDt">
+ <summary>終了日を算出してセット (Access版: gSetCTL_END_DT)</summary>
+</member>
+<member name="M:Form_f_KYKH.CalcAndSetShriCnt">
+ <summary>支払回数を算出してセット (Access版: mSetCTL_SHRI_CNT)</summary>
+</member>
+<member name="M:Form_f_KYKH.CalcAndSetSlsryo">
+ <summary>総額を算出してセット (Access版: gCALC_SLSRYO)</summary>
+</member>
+<member name="M:Form_f_KYKH.CalcGlsryoZei">
+ <summary>月額の税額・税込を連動計算</summary>
+</member>
+<member name="M:Form_f_KYKH.CalcKlsryoZei">
+ <summary>1回額の税額・税込を連動計算</summary>
+</member>
+<member name="M:Form_f_KYKH.CalcMlsryoZei">
+ <summary>前払額の税額・税込を連動計算</summary>
+</member>
+<member name="M:Form_f_KYKH.GetCurrentZritu">
+ <summary>現在の消費税率を取得 (画面上のテキストから)</summary>
+</member>
+<member name="M:Form_f_KYKH.AutoSetZritu">
+ <summary>消費税率を自動セット (Access版: mSetCTL_ZRITU)</summary>
+</member>
+<member name="T:Form_f_KYKH_SUB">
+ <summary>
+ 契約書サブ画面 (f_KYKH_SUB)
+ Access版 sub_f_KYKH_SUB サブフォーム相当。
+ d_kykm の物件一覧を表示し、合計行を算出する。
+ ShowAll=False: 解約済み除外 (b_ckaiyk_f=FALSE)
+ ShowAll=True : 全件表示
+ </summary>
+</member>
+<member name="M:Form_f_KYKH_SUB.SetParams(System.Double,System.Boolean)">
+ <summary>外部からパラメータをセット</summary>
+</member>
+<member name="M:Form_f_KYKH_SUB.ShowCurrentRecord">
+ <summary>現在レコードを画面に反映</summary>
+</member>
+<member name="M:Form_f_KYKH_SUB.ShowTotals">
+ <summary>合計行を集計して表示</summary>
+</member>
+<member name="T:Form_f_KYKM">
+ <summary>
+ 物件主画面 (f_KYKM)
+ Access版 f_KYKM / pc_f_KYKM 相当。
+ d_kykm の物件明細 CRUD + レコードナビゲーション。
+ </summary>
+</member>
+<member name="M:Form_f_KYKM.SetParams(System.Double)">
+ <summary>外部から契約ID をセット</summary>
+</member>
+<member name="T:Form_f_KYKM_SUB">
+ <summary>
+ 物件サブ画面 (f_KYKM_SUB)
+ d_haif (配賦行) の一覧を表示し、配賦率合計・金額合計を算出する。
+ </summary>
+</member>
+<member name="P:Form_f_KYKM_SUB.SelectedLineId">
+ <summary>ダイアログ終了時に選択中の line_id を返す（-1 = 未選択）</summary>
+</member>
+<member name="M:Form_f_KYKM_SUB.SetParams(System.Int32)">
+ <summary>外部からパラメータをセット</summary>
+</member>
+<member name="M:Form_f_KYKM_SUB.ValidateHaifRitu">
+ <summary>配賦率合計が100%かチェック。Trueなら問題なし。</summary>
+</member>
+<member name="T:Form_f_KYKM_BKN">
+ <summary>
+ 物件管理画面（分割管理） (f_KYKM_BKN)
+ kykm_id を受け取り、d_kykm + d_kykh + 各マスターを JOIN して物件情報を表示する。
+ </summary>
+</member>
+<member name="M:Form_f_KYKM_BKN.SetParams(System.Int32)">
+ <summary>外部からパラメータをセット</summary>
+</member>
+<member name="T:Form_f_KYKM_CHUUKI">
+ <summary>
+ 注記フォーム (f_KYKM_CHUUKI)
+ d_kykm の注記計上判定結果・フラグ一覧を表示し、MS_F フラグを保存する。
+ </summary>
+</member>
+<member name="M:Form_f_KYKM_CHUUKI.SetParams(System.Int32)">
+ <summary>外部からパラメータをセット</summary>
+</member>
+<member name="T:Form_f_KYKM_CHUUKI_拡張設定">
+ <summary>
+ 注記拡張設定フォーム (f_KYKM_CHUUKI_拡張設定)
+ d_kykm の計算方法 MS_F フラグ（拡張）を表示・保存する。
+ </summary>
+</member>
+<member name="M:Form_f_KYKM_CHUUKI_拡張設定.SetParams(System.Int32)">
+ <summary>外部からパラメータをセット</summary>
+</member>
+<member name="T:Form_f_KYKM_SUB_BKN">
+ <summary>
+ 物件サブ画面（分割管理用） (f_KYKM_SUB_BKN)
+ d_haif (配賦行) の一覧を表示し、配賦率合計・金額合計を算出する。
+ </summary>
+</member>
+<member name="P:Form_f_KYKM_SUB_BKN.SelectedLineId">
+ <summary>ダイアログ終了時に選択中の line_id を返す（-1 = 未選択）</summary>
+</member>
+<member name="M:Form_f_KYKM_SUB_BKN.SetParams(System.Int32)">
+ <summary>外部からパラメータをセット</summary>
+</member>
+<member name="T:Form_f_KAIYAK">
+ <summary>
+ 中途解約フォーム (f_KAIYAK)
+ d_kykh の契約情報を表示し、解約実行（d_kykm.b_ckaiyk_f=TRUE）を行う。
+ </summary>
+</member>
+<member name="M:Form_f_KAIYAK.SetParams(System.Double)">
+ <summary>外部からパラメータをセット</summary>
+</member>
+<member name="T:Form_f_KAIYAK_SUB">
+ <summary>
+ 解約サブフォーム (f_KAIYAK_SUB)
+ d_kykm の物件一覧を解約/継続に分けて表示し合計を算出する。
+ chk_CKAIYK_F_NEW + 解約日/最終支払日/違約金を入力して SaveCancellations() で保存。
+ </summary>
+</member>
+<member name="M:Form_f_KAIYAK_SUB.SetParams(System.Double)">
+ <summary>外部からパラメータをセット</summary>
+</member>
+<member name="M:Form_f_KAIYAK_SUB.SaveCancellations">
+ <summary>全物件の解約フラグを一括保存（Form_f_KAIYAKから呼び出し可）</summary>
+</member>
+</members>
+</doc>
